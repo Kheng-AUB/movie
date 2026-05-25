@@ -1,5 +1,6 @@
 package com.kheng.movie.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -7,6 +8,7 @@ import java.util.List;
 
 @Entity
 @Data
+@Table(name = "theater")
 public class Theater {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,5 +19,6 @@ public class Theater {
     private String theaterScreenType;
 
     @OneToMany(mappedBy = "theater", fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<Show> show;
 }

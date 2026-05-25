@@ -12,7 +12,7 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class TheaterService {
-    private TheaterRepository theaterRepository;
+    private final TheaterRepository theaterRepository;
 
     public Theater addTheater(TheaterDTO theaterDTO) {
         Theater theater = new Theater();
